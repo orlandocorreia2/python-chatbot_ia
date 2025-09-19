@@ -1,10 +1,10 @@
 # ChatBot com IA
 
-Um chatbot inteligente desenvolvido em Python usando Streamlit e OpenAI GPT-4o para criar uma interface de conversação interativa.
+Um chatbot inteligente desenvolvido em Python usando Streamlit e OpenAI GPT-4o para criar uma interface de conversação interativa com segurança aprimorada através de variáveis de ambiente.
 
 ## 📋 Descrição
 
-Este projeto implementa um chatbot com inteligência artificial que utiliza a API da OpenAI para gerar respostas conversacionais. A aplicação possui uma interface web simples e intuitiva construída com Streamlit, permitindo que os usuários conversem naturalmente com a IA.
+Este projeto implementa um chatbot com inteligência artificial que utiliza a API da OpenAI para gerar respostas conversacionais. A aplicação possui uma interface web simples e intuitiva construída com Streamlit, permitindo que os usuários conversem naturalmente com a IA. O projeto implementa boas práticas de segurança usando variáveis de ambiente para proteger informações sensíveis.
 
 ## 🚀 Funcionalidades
 
@@ -13,19 +13,21 @@ Este projeto implementa um chatbot com inteligência artificial que utiliza a AP
 - Histórico de conversação mantido durante a sessão
 - Interface web responsiva e fácil de usar
 - Suporte a conversações contextuais
+- **Configuração segura com variáveis de ambiente**
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Python** - Linguagem de programação principal
+- **Python 3.12** - Linguagem de programação principal
 - **Streamlit** - Framework para criação da interface web
 - **OpenAI API** - Serviço de IA para geração de respostas
 - **GPT-4o** - Modelo de linguagem utilizado
+- **python-dotenv** - Gerenciamento de variáveis de ambiente
 
 ## 📦 Pré-requisitos
 
 - Python 3.8 ou superior
 - Conta na OpenAI com API key válida
-- Pacotes Python necessários (veja instalação)
+- Git (para clonar o repositório)
 
 ## 🔧 Instalação
 
@@ -36,16 +38,29 @@ git clone https://github.com/orlandocorreia2/python-chatbot_ia.git
 cd python-chatbot_ia
 ```
 
-2. Instale as dependências:
+1. Instale as dependências:
 
 ```bash
-pip install streamlit openai
+pip install streamlit openai python-dotenv
 ```
 
-3. Configure sua chave de API da OpenAI:
+ou
+
+```bash
+pip install -r requirements.txt
+```
+
+2. Configure sua chave de API da OpenAI:
    - Crie uma conta em [openai.com](https://openai.com)
    - Gere sua chave de API
-   - Substitua a chave no arquivo `main.py` (linha 6) pela sua chave pessoal
+   - Copie o arquivo `.env.example` para `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+   - Edite o arquivo `.env` e substitua pela sua chave de API:
+   ```
+   OPENAI_API_KEY="sua_chave_api_aqui"
+   ```
 
 ## ▶️ Como Executar
 
@@ -59,38 +74,13 @@ streamlit run main.py
 
 3. Digite sua mensagem no campo de entrada e pressione Enter para conversar com a IA
 
-## 📁 Estrutura do Projeto
-
-```
-chatbot_ia/
-├── main.py          # Arquivo principal da aplicação
-└── README.md        # Documentação do projeto
-```
-
-## 🔒 Segurança
-
-⚠️ **Importante**: Nunca compartilhe sua chave de API da OpenAI publicamente. Para uso em produção, considere:
-
-- Usar variáveis de ambiente para armazenar a chave de API
-- Implementar autenticação de usuários
-- Configurar limites de uso da API
-
-### Exemplo de uso com variável de ambiente:
-
-```python
-import os
-from openai import OpenAI
-
-api_key = os.getenv("OPENAI_API_KEY")
-modelo = OpenAI(api_key=api_key)
-```
-
 ## 📄 Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
 
 ## 🙏 Agradecimentos
 
-- OpenAI pela disponibilização da API
-- Streamlit pela excelente framework de desenvolvimento
+- [OpenAI](https://openai.com) pela disponibilização da API
+- [Streamlit](https://streamlit.io) pela excelente framework de desenvolvimento
 - Comunidade Python pelas bibliotecas utilizadas
+- [python-dotenv](https://github.com/theskumar/python-dotenv) pela gestão de variáveis de ambiente

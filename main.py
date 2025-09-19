@@ -1,9 +1,12 @@
-# pip install streamlit openai
+
+import os
+from dotenv import load_dotenv
 import streamlit as st
 from openai import OpenAI
 
-# Crie uma conta na openai.com e gere sua chave de API
-modelo = OpenAI(api_key="sua-chave-aqui")
+load_dotenv()
+
+modelo = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 st.write("### ChatBot com IA")
 
